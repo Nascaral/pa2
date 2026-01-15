@@ -253,9 +253,11 @@ void callVectorAdd2CoarsenedKernel(Matrix* a, Matrix* b, Matrix* out, cl_context
     //@@ Set Arguments
     // Set the arguments to the kernel
 
-    //@@ Launch the GPU Kernel here
+    // DO NOT CHANGE BELOW
     // Execute the OpenCL kernel to perform vector addition
-
+    err = clEnqueueNDRangeKernel(*queue, kernel, 1, NULL, &global_item_size, &local_item_size, 0, NULL, NULL);
+    CHECK_ERR(err, "clEnqueueNDRangeKernel");
+    // DO NOT CHANGE ABOVE
 
     //@@ Copy the GPU memory back to the CPU here
 
