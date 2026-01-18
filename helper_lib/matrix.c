@@ -57,7 +57,12 @@ cl_int SaveMatrix(const char *path, Matrix *matrix)
             if (fprintf(data_file, "%d ", matrix->data[cols * r + c]) < -1)
                 return CL_INVALID_VALUE; // Error parsing dimensions
         }
-        fprintf(data_file, "\n");
+        
+        // Don't print a new line on the last row to match the solution format.
+        if ((r + 1) < rows)
+        {
+            fprintf(data_file, "\n");
+        }
     }
 
     fclose(data_file);
